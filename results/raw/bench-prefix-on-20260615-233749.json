@@ -1,0 +1,80 @@
+{
+  "label": "prefix-on",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "timestamp": "2026-06-15T23:37:49",
+  "concurrency_sweep": [
+    1,
+    4,
+    8,
+    16,
+    32
+  ],
+  "requests_per_level": 32,
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 60.859,
+      "req_per_s": 0.53,
+      "out_tokens_per_s": 22.4,
+      "ttft_p50": 0.532,
+      "ttft_p99": 0.699,
+      "e2e_p50": 1.918,
+      "e2e_p99": 2.262,
+      "prefix_hit_rate": 0.9310807186913381
+    },
+    {
+      "concurrency": 4,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 16.953,
+      "req_per_s": 1.89,
+      "out_tokens_per_s": 80.3,
+      "ttft_p50": 0.594,
+      "ttft_p99": 0.886,
+      "e2e_p50": 1.996,
+      "e2e_p99": 2.401,
+      "prefix_hit_rate": 0.9868597479216948
+    },
+    {
+      "concurrency": 8,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 9.038,
+      "req_per_s": 3.54,
+      "out_tokens_per_s": 150.8,
+      "ttft_p50": 0.646,
+      "ttft_p99": 0.893,
+      "e2e_p50": 2.048,
+      "e2e_p99": 2.615,
+      "prefix_hit_rate": 0.9868597479216948
+    },
+    {
+      "concurrency": 16,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 5.084,
+      "req_per_s": 6.29,
+      "out_tokens_per_s": 268.7,
+      "ttft_p50": 0.707,
+      "ttft_p99": 0.865,
+      "e2e_p50": 2.193,
+      "e2e_p99": 2.695,
+      "prefix_hit_rate": 0.9868597479216948
+    },
+    {
+      "concurrency": 32,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 2.699,
+      "req_per_s": 11.85,
+      "out_tokens_per_s": 507.9,
+      "ttft_p50": 0.809,
+      "ttft_p99": 1.02,
+      "e2e_p50": 2.256,
+      "e2e_p99": 2.681,
+      "prefix_hit_rate": 0.9868597479216948
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "label": "prefix-off",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "timestamp": "2026-06-15T23:43:19",
+  "concurrency_sweep": [
+    1,
+    4,
+    8,
+    16,
+    32
+  ],
+  "requests_per_level": 32,
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 71.453,
+      "req_per_s": 0.45,
+      "out_tokens_per_s": 18.8,
+      "ttft_p50": 0.824,
+      "ttft_p99": 1.135,
+      "e2e_p50": 2.28,
+      "e2e_p99": 2.634,
+      "prefix_hit_rate": null
+    },
+    {
+      "concurrency": 4,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 20.448,
+      "req_per_s": 1.56,
+      "out_tokens_per_s": 66.9,
+      "ttft_p50": 0.853,
+      "ttft_p99": 1.159,
+      "e2e_p50": 2.478,
+      "e2e_p99": 3.129,
+      "prefix_hit_rate": null
+    },
+    {
+      "concurrency": 8,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 11.899,
+      "req_per_s": 2.69,
+      "out_tokens_per_s": 114.8,
+      "ttft_p50": 0.984,
+      "ttft_p99": 1.774,
+      "e2e_p50": 2.893,
+      "e2e_p99": 3.537,
+      "prefix_hit_rate": null
+    },
+    {
+      "concurrency": 16,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 8.519,
+      "req_per_s": 3.76,
+      "out_tokens_per_s": 160.7,
+      "ttft_p50": 1.874,
+      "ttft_p99": 2.37,
+      "e2e_p50": 3.748,
+      "e2e_p99": 4.892,
+      "prefix_hit_rate": null
+    },
+    {
+      "concurrency": 32,
+      "requests": 32,
+      "ok": 32,
+      "wall_s": 6.086,
+      "req_per_s": 5.26,
+      "out_tokens_per_s": 223.5,
+      "ttft_p50": 2.676,
+      "ttft_p99": 3.946,
+      "e2e_p50": 5.32,
+      "e2e_p99": 5.992,
+      "prefix_hit_rate": null
+    }
+  ]
+}
