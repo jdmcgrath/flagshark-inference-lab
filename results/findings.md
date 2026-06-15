@@ -45,6 +45,24 @@ Threshold: complexity >= 3 -> Claude (7/12 cases escalate). Claude tier = claude
 - **Caveat: N=12, so precise deltas (e.g. routed 92% > all-claude 83%) are within noise** (one
   flip = 8 pts). Robust claim = the directional recall recovery. Step 7 expands N.
 
+## Step 7 — quantization: AWQ int4 vs bf16
+
+Same 12-case eval, all-vllm row, served via vLLM `awq_marlin` on the A10.
+
+| model | weights | acc | risky-recall | risky-prec |
+|---|---|---|---|---|
+| bf16  | 14.3 GiB | 75% | 75% | 86% |
+| AWQ int4 | ~5.5 GiB | 83% | 88% | 88% |
+
+- **Finding: 4-bit AWQ matched bf16 quality at ~2.6× smaller weights** (frees ~9 GB for KV
+  cache → bigger batches / longer context). The apparent +8pt accuracy is **within noise at
+  N=12** (a 1-case swing); do NOT claim quantization improved quality. The robust claim is
+  *no degradation*, much smaller footprint.
+- Devex gotcha logged: modern Modal doesn't auto-mount sibling modules; `model_config` had to
+  be added with `Image.add_local_python_source(...)` or the container import fails.
+- Repo default kept at bf16 so the Step 4/5 throughput+cost numbers (measured on bf16) stay
+  consistent; AWQ is one flip in model_config.py.
+
 ## Step 5 — cost: self-host vs Claude API
 
 Modal A10G $1.10/hr, cold 110s, idle tail 300s. Claude (Haiku-class assumed) $1/$5 per Mtok.

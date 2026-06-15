@@ -71,6 +71,10 @@ vllm_image = (
             "VLLM_ATTENTION_BACKEND": "FLASH_ATTN",
         }
     )
+    # Modern Modal does NOT auto-mount sibling modules — only the entrypoint file ships.
+    # model_config.py is imported at module top, so add it explicitly or the container's
+    # `from model_config import ...` fails with ModuleNotFoundError.
+    .add_local_python_source("model_config")
 )
 
 # A Volume is a persistent network filesystem. We mount it at the default HF cache path so a
