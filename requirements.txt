@@ -1,0 +1,11 @@
+# Local dependencies only — these run on your laptop.
+# torch / vllm are NOT here: they live inside the Modal GPU image (see modal_app.py),
+# so you never install CUDA or a 5GB model on your Mac.
+
+modal>=0.64          # serverless GPUs + CLI
+openai>=1.30         # client for the vLLM OpenAI-compatible endpoint AND the Claude-compat path
+anthropic>=0.39      # Claude API (router fallback tier + ground-truth in eval)
+httpx>=0.27          # raw async HTTP for the load generator + scraping vLLM /metrics
+numpy>=1.26          # latency percentiles, aggregation
+matplotlib>=3.8      # throughput/latency charts for the writeup
+tqdm>=4.66           # progress bars during benchmark runs

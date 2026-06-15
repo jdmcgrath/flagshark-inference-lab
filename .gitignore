@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Secrets / local config
+.env
+.env.local
+.modal.toml
+
+# OS
+.DS_Store
+
+# Benchmark scratch — keep curated results/ committed, ignore raw dumps
+results/raw/
