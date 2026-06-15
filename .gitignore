@@ -12,5 +12,5 @@ __pycache__/
 # OS
 .DS_Store
 
-# Benchmark scratch — keep curated results/ committed, ignore raw dumps
-results/raw/
+# (results/raw/*.json are committed on purpose — they back the writeup numbers and let
+#  anyone re-plot or re-run the cost model without a GPU.)
